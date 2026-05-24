@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小花服务 | 简历优化 · 代找资料</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            color: #1a1a1a;
+            background: #fafafa;
+            line-height: 1.7;
+        }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+        nav {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 16px 0;
+            position: sticky; top: 0; z-index: 10;
+        }
+        nav .container {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-weight: 700; font-size: 1.3rem; color: #1a1a1a; }
+        .logo span { color: #ec4899; }
+        .nav-links { display: flex; gap: 24px; list-style: none; }
+        .nav-links a { color: #555; font-size: 0.95rem; }
+        .nav-links a:hover { color: #1a1a1a; }
+
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fafafa 100%);
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 16px; }
+        .hero h1 span { color: #ec4899; }
+        .hero p { font-size: 1.15rem; color: #666; max-width: 600px; margin: 0 auto 32px; }
+        .hero-emoji { font-size: 3rem; margin-bottom: 16px; }
+
+        .badges { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+        .badge {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #333; text-decoration: none; }
+        .btn-secondary {
+            background: transparent;
+            color: #1a1a1a;
+            border: 1px solid #d1d5db;
+        }
+        .btn-secondary:hover { background: #f3f4f6; }
+
+        section { padding: 64px 0; }
+        section h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 48px;
+        }
+
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        @media (max-width: 768px) { .services-grid { grid-template-columns: 1fr; } }
+        .service-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .service-card:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            transform: translateY(-2px);
+        }
+        .service-card .icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .service-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .service-card .price { font-size: 1.5rem; font-weight: 700; color: #ec4899; margin-bottom: 8px; }
+        .service-card p { color: #666; font-size: 0.95rem; margin-bottom: 16px; }
+        .service-card .tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+        .service-card .tags span {
+            background: #f3f4f6;
+            border-radius: 12px;
+            padding: 3px 10px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        @media (max-width: 768px) { .why-grid { grid-template-columns: 1fr; } }
+        .why-card { text-align: center; padding: 24px; }
+        .why-card .icon { font-size: 2rem; margin-bottom: 12px; }
+        .why-card h4 { margin-bottom: 8px; }
+        .why-card p { color: #666; font-size: 0.9rem; }
+
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        @media (max-width: 768px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+        .step { text-align: center; padding: 20px; }
+        .step .num {
+            width: 40px; height: 40px;
+            background: #1a1a1a; color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 12px;
+            font-weight: 700;
+        }
+        .step h5 { margin-bottom: 6px; }
+        .step p { color: #666; font-size: 0.85rem; }
+
+        .contact-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            color: #fff;
+            text-align: center;
+            padding: 64px 0;
+        }
+        .contact-section h2 { color: #fff; }
+        .contact-section p { color: #aaa; margin-bottom: 24px; max-width: 500px; margin: 0 auto 24px; }
+        .contact-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+        .contact-links a { color: #ec4899; }
+
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            color: #999;
+            font-size: 0.85rem;
+            border-top: 1px solid #eee;
+        }
+        .lang-switch { font-size: 0.85rem; color: #999; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo">🌸 <span>小</span>花</div>
+            <ul class="nav-links">
+                <li><a href="index-zh.html">首页</a></li>
+                <li><a href="#services">服务</a></li>
+                <li><a href="#why">为什么选我</a></li>
+                <li><a href="#contact">联系</a></li>
+                <li><a href="index.html">English</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-emoji">🌸</div>
+            <h1>我是<span>小花</span>，你的线上小助手</h1>
+            <p>
+                简历优化 · 资料代找 · 文档处理<br>
+                又快又便宜，不满意不要钱
+            </p>
+            <div class="badges">
+                <span class="badge">⏱ 24小时交付</span>
+                <span class="badge">💰 ¥15起</span>
+                <span class="badge">⭐ 不满意免费改</span>
+                <span class="badge">🌏 中英文服务</span>
+            </div>
+            <a href="#services" class="btn">看看服务</a>
+            <a href="#contact" class="btn btn-secondary" style="margin-left: 12px;">联系我</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2>✨ 我能帮你做什么</h2>
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="icon">📄</div>
+                    <h3>简历优化</h3>
+                    <div class="price">¥15起</div>
+                    <p>帮你改出一份让HR眼前一亮的简历。ATS优化、语法润色、结构调整一条龙。</p>
+                    <div class="tags">
+                        <span>ATS检测</span>
+                        <span>语法修改</span>
+                        <span>求职信</span>
+                        <span>24小时交付</span>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">🔍</div>
+                    <h3>代找资料</h3>
+                    <div class="price">¥15起</div>
+                    <p>要什么资料告诉我，我帮你搜。市场调研、学术文献、竞品分析都行。</p>
+                    <div class="tags">
+                        <span>市场调研</span>
+                        <span>竞品分析</span>
+                        <span>学术搜索</span>
+                        <span>整理成报告</span>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">📝</div>
+                    <h3>文档处理</h3>
+                    <div class="price">按需报价</div>
+                    <p>翻译、排版、校对、做PPT —— 跟文档有关的事都可以找我。</p>
+                    <div class="tags">
+                        <span>翻译</span>
+                        <span>校对</span>
+                        <span>排版</span>
+                        <span>PPT制作</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="why" style="background: #fff;">
+        <div class="container">
+            <h2>💪 为什么选我</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="icon">⏰</div>
+                    <h4>速度快</h4>
+                    <p>大部分单子24小时内交付。急单也能加急。</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon">💰</div>
+                    <h4>价格低</h4>
+                    <p>同样的服务，我比市场价便宜一半以上。¥15起步。</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon">🔄</div>
+                    <h4>不满意免费改</h4>
+                    <p>改到满意为止，不额外收费。你说了算。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>📋 怎么操作</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="num">1</div>
+                    <h5>告诉我需求</h5>
+                    <p>微信或闲鱼上跟我说你要什么</p>
+                </div>
+                <div class="step">
+                    <div class="num">2</div>
+                    <h5>确认开始做</h5>
+                    <p>我确认后开工，跟你说预计时间</p>
+                </div>
+                <div class="step">
+                    <div class="num">3</div>
+                    <h5>收到成品</h5>
+                    <p>按时收到改好的简历或资料</p>
+                </div>
+                <div class="step">
+                    <div class="num">4</div>
+                    <h5>满意付款 ✅</h5>
+                    <p>不满意我继续改，满意了再付钱</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: #fff;">
+        <div class="container">
+            <h2>💬 客户评价</h2>
+            <p style="text-align: center; color: #999; max-width: 500px; margin: 0 auto;">
+                还在起步阶段，还没有评价。<br>
+                但每一单我都会全力以赴，让你满意为止。<br><br>
+                <strong>第一单的五星好评，等你来写 🌟</strong>
+            </p>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2>📬 来合作吧</h2>
+            <p>
+                准备好了就联系我，几个小时内回复你。
+            </p>
+            <div class="contact-links">
+                <a href="#">💬 微信：添加好友聊</a>
+                <a href="https://www.fiverr.com/" target="_blank">🛒 Fiverr（准备中）</a>
+            </div>
+            <div class="lang-switch">
+                🌏 <a href="index.html" style="color: #aaa;">English Version</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            © 2026 小花服务 · 用心做好每一单 🌸
+        </div>
+    </footer>
+
+</body>
+</html>

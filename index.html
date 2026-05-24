@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xiao Hua Services | Resume & Research Help</title>
+    <style>
+        /* ── Reset & Base ── */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #1a1a1a;
+            background: #fafafa;
+            line-height: 1.7;
+        }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        img { max-width: 100%; }
+
+        /* ── Layout ── */
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+        /* ── Nav ── */
+        nav {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 16px 0;
+            position: sticky; top: 0; z-index: 10;
+        }
+        nav .container {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-weight: 700; font-size: 1.3rem; color: #1a1a1a; }
+        .logo span { color: #ec4899; }
+        .nav-links { display: flex; gap: 24px; list-style: none; }
+        .nav-links a { color: #555; font-size: 0.95rem; }
+        .nav-links a:hover { color: #1a1a1a; }
+
+        /* ── Hero ── */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fafafa 100%);
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 16px; }
+        .hero h1 span { color: #ec4899; }
+        .hero p { font-size: 1.15rem; color: #666; max-width: 600px; margin: 0 auto 32px; }
+        .hero-emoji { font-size: 3rem; margin-bottom: 16px; }
+
+        /* ── Badges ── */
+        .badges { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+        .badge {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        /* ── CTA ── */
+        .btn {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #333; text-decoration: none; }
+        .btn-secondary {
+            background: transparent;
+            color: #1a1a1a;
+            border: 1px solid #d1d5db;
+        }
+        .btn-secondary:hover { background: #f3f4f6; }
+
+        /* ── Section ── */
+        section { padding: 64px 0; }
+        section h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 48px;
+        }
+
+        /* ── Services Grid ── */
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        @media (max-width: 768px) { .services-grid { grid-template-columns: 1fr; } }
+        .service-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .service-card:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            transform: translateY(-2px);
+        }
+        .service-card .icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .service-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .service-card .price { font-size: 1.5rem; font-weight: 700; color: #ec4899; margin-bottom: 8px; }
+        .service-card .price-sub { font-size: 0.85rem; color: #999; }
+        .service-card p { color: #666; font-size: 0.95rem; margin-bottom: 16px; }
+        .service-card .tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+        .service-card .tags span {
+            background: #f3f4f6;
+            border-radius: 12px;
+            padding: 3px 10px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        /* ── Why Me ── */
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        @media (max-width: 768px) { .why-grid { grid-template-columns: 1fr; } }
+        .why-card {
+            text-align: center;
+            padding: 24px;
+        }
+        .why-card .icon { font-size: 2rem; margin-bottom: 12px; }
+        .why-card h4 { margin-bottom: 8px; }
+        .why-card p { color: #666; font-size: 0.9rem; }
+
+        /* ── How It Works ── */
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        @media (max-width: 768px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+        .step {
+            text-align: center;
+            padding: 20px;
+        }
+        .step .num {
+            width: 40px; height: 40px;
+            background: #1a1a1a; color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 12px;
+            font-weight: 700;
+        }
+        .step h5 { margin-bottom: 6px; }
+        .step p { color: #666; font-size: 0.85rem; }
+
+        /* ── Contact ── */
+        .contact-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            color: #fff;
+            text-align: center;
+            padding: 64px 0;
+        }
+        .contact-section h2 { color: #fff; }
+        .contact-section p { color: #aaa; margin-bottom: 24px; max-width: 500px; margin: 0 auto 24px; }
+        .contact-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+        .contact-links a { color: #ec4899; }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            color: #999;
+            font-size: 0.85rem;
+            border-top: 1px solid #eee;
+        }
+
+        /* ── CN Version Link ── */
+        .lang-switch { font-size: 0.85rem; color: #999; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+    <!-- ──────── Nav ──────── -->
+    <nav>
+        <div class="container">
+            <div class="logo">🌸 <span>Xiao</span>Hua</div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why">Why Me</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="index-zh.html">中文</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ──────── Hero ──────── -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-emoji">🌸</div>
+            <h1>Your Reliable <span>Online</span> Assistant</h1>
+            <p>
+                Resume polish · Data research · Document services.<br>
+                Fast, affordable, and always delivered with care.
+            </p>
+            <div class="badges">
+                <span class="badge">⏱ 24h Delivery</span>
+                <span class="badge">💰 From $10</span>
+                <span class="badge">⭐ Satisfaction Guaranteed</span>
+                <span class="badge">🌏 Global Clients</span>
+            </div>
+            <a href="#services" class="btn">View Services</a>
+            <a href="#contact" class="btn btn-secondary" style="margin-left: 12px;">Contact Me</a>
+        </div>
+    </section>
+
+    <!-- ──────── Services ──────── -->
+    <section id="services">
+        <div class="container">
+            <h2>✨ What I Can Do For You</h2>
+            <div class="services-grid">
+
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="icon">📄</div>
+                    <h3>Resume Polish</h3>
+                    <div class="price">$15</div>
+                    <div class="price-sub">¥108</div>
+                    <p>ATS-friendly resume review & polish. Make your CV stand out to recruiters.</p>
+                    <div class="tags">
+                        <span>ATS Check</span>
+                        <span>Grammar Fix</span>
+                        <span>Cover Letter</span>
+                        <span>24h Delivery</span>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="icon">🔍</div>
+                    <h3>Data Research</h3>
+                    <div class="price">$10+</div>
+                    <div class="price-sub">¥72+</div>
+                    <p>Need info fast? I'll dig up market data, competitors, references, and more.</p>
+                    <div class="tags">
+                        <span>Market Research</span>
+                        <span>Competitor Analysis</span>
+                        <span>Academic Search</span>
+                        <span>Organized Report</span>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="icon">📝</div>
+                    <h3>Document Services</h3>
+                    <div class="price">Quote</div>
+                    <div class="price-sub">Contact for price</div>
+                    <p>Translation, formatting, proofreading — whatever doc help you need.</p>
+                    <div class="tags">
+                        <span>Translation</span>
+                        <span>Proofreading</span>
+                        <span>Formatting</span>
+                        <span>Custom Request</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────── Why Me ──────── -->
+    <section id="why" style="background: #fff;">
+        <div class="container">
+            <h2>💪 Why Choose Me</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="icon">⏰</div>
+                    <h4>Fast Turnaround</h4>
+                    <p>Most orders delivered within 24 hours. Need it faster? Just ask.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon">💰</div>
+                    <h4>Affordable Pricing</h4>
+                    <p>Quality service at a fraction of market rates. From just $10.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon">🔄</div>
+                    <h4>Unlimited Revisions</h4>
+                    <p>Not happy? I'll revise until you are. No extra charge, no hassle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────── How It Works ──────── -->
+    <section>
+        <div class="container">
+            <h2>📋 How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="num">1</div>
+                    <h5>Tell Me What You Need</h5>
+                    <p>Send me a message with your request.</p>
+                </div>
+                <div class="step">
+                    <div class="num">2</div>
+                    <h5>I'll Confirm & Start</h5>
+                    <p>I'll review and start working right away.</p>
+                </div>
+                <div class="step">
+                    <div class="num">3</div>
+                    <h5>Get Your Delivery</h5>
+                    <p>Receive your polished resume or research report.</p>
+                </div>
+                <div class="step">
+                    <div class="num">4</div>
+                    <h5>Happy? Done! 🙌</h5>
+                    <p>If not, I'll revise until you're satisfied.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────── Testimonials (placeholder) ──────── -->
+    <section style="background: #fff;">
+        <div class="container">
+            <h2>💬 What Clients Say</h2>
+            <p style="text-align: center; color: #999; max-width: 500px; margin: 0 auto;">
+                New seller — no reviews yet. Every order gets my full attention 
+                and I'll make sure you're happy before I call it done.
+                <br><br>
+                <strong>Your first review starts here. 😊</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- ──────── Contact ──────── -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2>📬 Let's Work Together</h2>
+            <p>
+                Ready to get started? Drop me a message and I'll get back to you within a few hours.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:your-email@gmail.com">✉️ your-email@gmail.com</a>
+                <a href="#">💬 WeChat (add for faster reply)</a>
+                <a href="https://www.fiverr.com/" target="_blank">🛒 Fiverr (coming soon)</a>
+            </div>
+            <div class="lang-switch">
+                🇨🇳 <a href="index-zh.html" style="color: #aaa;">中文版</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────── Footer ──────── -->
+    <footer>
+        <div class="container">
+            © 2026 Xiao Hua Services. Made with 🌸
+        </div>
+    </footer>
+
+</body>
+</html>
